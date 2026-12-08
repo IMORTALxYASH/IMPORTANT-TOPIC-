@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    background: radial-gradient(circle at top, #ffe1ec, #ffc2d7 45%, #ff9fbd);
+    overflow: hidden; color: #6b1837;
+  }
+  .card {
+    width: min(92vw, 470px); min-height: 330px; padding: 38px 24px;
+    border-radius: 28px; background: rgba(255,255,255,.88);
+    box-shadow: 0 18px 60px rgba(133, 25, 69, .18);
+    text-align: center; position: relative; z-index: 1;
+  }
+  .heart { font-size: 48px; margin-bottom: 8px; animation: beat 1s infinite; }
+  @keyframes beat { 50% { transform: scale(1.13); } }
+  h1 { font-size: clamp(28px, 7vw, 38px); margin: 8px 0 12px; }
+  p { color: #92506a; font-size: 16px; }
+  .buttons { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 34px; min-height: 74px; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 28px; font-size: 17px;
+    font-weight: 700; cursor: pointer; transition: transform .18s, font-size .18s;
+    touch-action: manipulation;
+  }
+  #yes { background: #ed3976; color: white; box-shadow: 0 8px 20px #ed397655; }
+  #no { background: #f1e5ea; color: #7c5362; position: relative; }
+  .hidden { display: none; }
+  .final { font-size: clamp(30px, 8vw, 44px); color: #e52d70; }
+  .sparkle { position: fixed; pointer-events: none; animation: float 4s linear infinite; opacity: .7; }
+  @keyframes float { from { transform: translateY(110vh) rotate(0); } to { transform: translateY(-15vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="card" id="question">
+  <div class="heart">💗</div>
+  <h1>Do you love me?</h1>
+  <p>Be honest… my heart is waiting for your answer.</p>
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+</div>
+<div class="card hidden" id="answer">
+  <div class="heart">💞</div>
+  <h1 class="final">I love you too! 😘</h1>
+  <p>You just made my day. ❤️</p>
+</div>
+<script>
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  const question = document.getElementById('question');
+  const answer = document.getElementById('answer');
+  let size = 17;
+  let noClicks = 0;
+
+  no.addEventListener('click', () => {
+    noClicks++;
+    size = Math.min(size + 7, 65);
+    yes.style.fontSize = size + 'px';
+    yes.style.padding = `${14 + noClicks * 2}px ${28 + noClicks * 4}px`;
+
+    // Move the No button to a new spot within the card.
+    const card = question.getBoundingClientRect();
+    const btn = no.getBoundingClientRect();
+    const maxX = Math.max(0, card.width - btn.width - 36);
+    const maxY = Math.max(0, card.height - btn.height - 36);
+    no.style.position = 'absolute';
+    no.style.left = (18 + Math.random() * maxX) + 'px';
+    no.style.top = (18 + Math.random() * maxY) + 'px';
+    no.style.zIndex = '2';
+  });
+
+  yes.addEventListener('click', () => {
+    question.classList.add('hidden');
+    answer.classList.remove('hidden');
+    document.body.style.background = 'radial-gradient(circle at top, #ffe8f0, #ffabc8 55%, #f47ca7)';
+  });
+
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'sparkle';
+    heart.textContent = ['♡','♥','✨','💗'][i % 4];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDelay = (Math.random() * 4) + 's';
+    heart.style.fontSize = (16 + Math.random() * 22) + 'px';
+    document.body.appendChild(heart);
+  }
+</script>
+</body>
+</html>
